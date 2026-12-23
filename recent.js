@@ -1,9 +1,9 @@
 let fgActive=0;
 function renderRecentProjects(){
  const en=lang==="en";
- return `<section class="section alt recent-projects" id="projects"><div class="wrap">
+ return `<section class="section alt recent-projects" id="recent-projects"><div class="wrap">
  ${heading(en?"GIS PORTFOLIO":"GIS PORTFOLIO",en?"Recent projects":"Noviji radovi",en?"Independent geospatial research · December 2026":"Samostalna geoprostorna istraživanja · decembar 2026.")}
- <div class="recent-nav"><a class="btn btn-secondary" href="#fruska-gora">${en?"Fruška Gora · Landslides":"Fruška gora · Klizišta"}</a><a class="btn btn-secondary" href="#novi-becej">${en?"Novi Bečej · Flooding":"Novi Bečej · Poplave"}</a><a class="btn btn-secondary" href="#archive-projects">${en?"Earlier academic work":"Stariji akademski radovi"}</a></div>
+ <div class="recent-nav"><a class="btn btn-secondary" href="#fruska-gora">${en?"Fruška Gora · Landslides":"Fruška gora · Klizišta"}</a><a class="btn btn-secondary" href="#novi-becej">${en?"Novi Bečej · Flooding":"Novi Bečej · Poplave"}</a></div>
  ${renderLandslideProject()}${renderFloodProject()}
  </div></section>`;
 }
@@ -57,4 +57,40 @@ function bindRecentProjects(){
   const target=document.getElementById(a.hash.slice(1));if(target){target.classList.remove("section-enter");void target.offsetWidth;target.classList.add("section-enter");}
  }));
  document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){const body=d.querySelector("div");if(body){body.classList.remove("fg-enter");void body.offsetWidth;body.classList.add("fg-enter")}}}));
+}
+
+function renderWorkflowDemos(){
+ const en=lang==="en",t=(a,b)=>en?a:b;
+ return `<div class="workflow-demos">
+ <article class="detail-card workflow-demo">
+ <div class="workflow-demo-head"><div><h3>${t("Feature extraction & digitization","Ekstrakcija i digitalizacija objekata")}</h3><p>${t("Identify an object and capture its location as a point feature with coordinates and attributes.","Identifikacija objekta i unošenje njegove lokacije kao tačkastog entiteta sa koordinatama i atributima.")}</p></div><span class="workflow-tool">MicroStation · GIS</span></div>
+ <div class="feature-demo">
+ <div class="feature-map" role="group" aria-label="${t("Illustrative extraction map","Ilustrativna karta ekstrakcije")}">
+ <div class="map-lawn lawn-a"></div><div class="map-lawn lawn-b"></div><div class="map-building"></div><div class="map-road"><i></i></div>
+ <div class="map-parking"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <span class="map-north" aria-hidden="true">N ↑</span>
+ <button type="button" class="feature-target parking-target" data-feature="parking" aria-label="${t("Extract parking location","Ekstrahuj parking")}" aria-pressed="false"><span class="feature-cross"></span><b>P</b></button>
+ <button type="button" class="feature-target manhole-target" data-feature="manhole" aria-label="${t("Extract manhole location","Ekstrahuj šaht")}" aria-pressed="false"><span class="feature-cross"></span><b>⊕</b></button>
+ <span class="feature-map-caption">${t("Illustrative local grid","Ilustrativna lokalna mreža")}</span>
+ </div>
+ <div class="feature-information"><h4>${t("Feature attributes","Atributi objekta")}</h4><p>${t("Select a parking location or manhole on the diagram.","Izaberi parking ili šaht na prikazu.")}</p><dl><dt>${t("Feature class","Klasa objekta")}</dt><dd id="extract-type">—</dd><dt>X (m)</dt><dd id="extract-x">—</dd><dt>Y (m)</dt><dd id="extract-y">—</dd></dl><div id="extract-status" aria-live="polite" class="workflow-status">${t("Awaiting selection","Čeka izbor")}</div></div>
+ </div><p class="source">${t("Synthetic example: coordinates are illustrative and do not represent real geographic locations.","Sintetički primer: koordinate su ilustrativne i ne predstavljaju stvarne geografske lokacije.")}</p>
+ </article>
+ <article class="detail-card workflow-demo">
+ <div class="workflow-demo-head"><div><h3>${t("Matching & object validation","Matching i validacija objekata")}</h3><p>${t("Compare the reference view with the mapped feature and verify whether the bridge or underpass classification corresponds.","Poređenje referentnog prikaza sa kartiranim objektom i provera da li oznaka nadvožnjaka ili podvožnjaka odgovara stvarnom tipu objekta.")}</p></div><span class="workflow-tool">MicroStation · QA/QC</span></div>
+ <div class="matching-grid">
+ <div class="matching-frame"><div class="matching-label">${t("Reference view · schematic","Referentni prikaz · šema")}</div><div class="bridge-scene" aria-label="${t("Illustration of an elevated road above a lower roadway","Ilustracija izdignutog puta preko nižeg kolovoza")}"><div class="bridge-horizon"></div><div class="bridge-road"></div><div class="bridge-column column-left"></div><div class="bridge-column column-right"></div><div class="bridge-deck"></div><div class="bridge-edge"></div><div class="bridge-target"></div></div><p>${t("Target: elevated road crossing","Ciljni objekat: izdignuti putni prelaz")}</p></div>
+ <div class="matching-frame"><div class="matching-label">${t("Mapped feature · schematic","Kartirani objekat · šema")}</div><div class="matching-map"><div class="matching-line lower"></div><div class="matching-line upper"></div><div class="matching-square"></div><span class="matching-tag" id="matching-tag">${t("Overpass","Nadvožnjak")}</span></div><p>${t("Change the attribute to test its match.","Promeni atribut da proveriš podudaranje.")}</p></div></div>
+ <div class="matching-controls"><label for="matching-type">${t("Mapped object type","Tip kartiranog objekta")}</label><select id="matching-type"><option value="overpass">${t("Overpass","Nadvožnjak")}</option><option value="underpass">${t("Underpass","Podvožnjak")}</option></select><button class="btn btn-secondary" id="check-match" type="button">${t("Validate feature","Validiraj objekat")}</button><output id="match-status" class="workflow-status" aria-live="polite">${t("Ready to compare","Spremno za proveru")}</output></div>
+ <p class="source">${t("Original schematic demonstration of the validation task, not Street View imagery or a client project.","Originalna šematska demonstracija zadatka validacije, ne Street View snimak ni klijentski projekat.")}</p>
+ </article>
+ </div>`;
+}
+function bindWorkflowDemos(){
+ const en=lang==="en",t=(a,b)=>en?a:b;
+ const features={parking:{title:t("Parking location","Parking"),x:"128.40",y:"76.25"},manhole:{title:t("Manhole","Šaht"),x:"154.80",y:"42.60"}};
+ document.querySelectorAll("[data-feature]").forEach(b=>{const activate=()=>{const f=features[b.dataset.feature];document.querySelectorAll("[data-feature]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.getElementById("extract-type").textContent=f.title;document.getElementById("extract-x").textContent=f.x;document.getElementById("extract-y").textContent=f.y;document.getElementById("extract-status").textContent=t("Point captured · illustrative","Tačka evidentirana · ilustracija");document.getElementById("extract-status").dataset.result="success"};b.addEventListener("click",activate)});
+ const select=document.getElementById("matching-type"),status=document.getElementById("match-status");
+ select?.addEventListener("change",()=>{document.getElementById("matching-tag").textContent=select.options[select.selectedIndex].text;status.textContent=t("Ready to compare","Spremno za proveru");delete status.dataset.result});
+ document.getElementById("check-match")?.addEventListener("click",()=>{const ok=select.value==="overpass";status.textContent=ok?t("Match confirmed","Podudaranje potvrđeno"):t("Mismatch · review feature type","Nepodudaranje · proveri tip objekta");status.dataset.result=ok?"success":"warning"});
 }

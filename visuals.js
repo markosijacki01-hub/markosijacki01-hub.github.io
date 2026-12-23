@@ -65,13 +65,13 @@
     const ro=new ResizeObserver(()=>{paint(performance.now());paintInset()});ro.observe(c);if(inset)ro.observe(inset);const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting});io.observe(c);
     sync();paint();paintInset();raf=requestAnimationFrame(loop);return ()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();io.disconnect()};
   }
-  const palette={ground:"#79b7bd",building:"#f5ca81",vegetation:"#73e0a1"};
+  const palette={ground:"#79b7bd",building:"#f5ca81",vegetation:"#73e0a1",road:"#b5a1ef"};
   function data(){
     let seed=4319;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
     const points=[];const push=(x,y,z,k)=>points.push({x,y,z,k,i:.45+.55*rnd()});
     const height=(x,y)=>1.1*Math.sin(x*.11)+.68*Math.cos(y*.16)+.22*Math.sin(y*.2+x*.15);
     // Terrain, roads, three block-shaped roofs, tree canopy and trunks: synthetic geometry only.
-    for(let j=0;j<90;j++)for(let i=0;i<105;i++){const x=(i-52)*.56+(rnd()-.5)*.35,y=(j-45)*.56+(rnd()-.5)*.35;push(x,y,height(x,y),"ground")}
+    for(let j=0;j<90;j++)for(let i=0;i<105;i++){const x=(i-52)*.56+(rnd()-.5)*.35,y=(j-45)*.56+(rnd()-.5)*.35;push(x,y,height(x,y),Math.abs(y-1)<2.8?"road":"ground")}
     const buildings=[[-12,-11,10,8,8],[2,10,12,7,12],[14,-7,9,11,6],[-16,9,6,7,4]];
     buildings.forEach(([cx,cy,w,l,h])=>{const base=height(cx,cy);for(let i=0;i<370;i++){const x=cx+(rnd()-.5)*w,y=cy+(rnd()-.5)*l;push(x,y,base+h+Math.abs(x-cx)*.12,"building")}for(let i=0;i<270;i++){const s=Math.floor(rnd()*4),a=rnd()-.5,z=base+rnd()*h;push(cx+(s<2?(s===0?-.5:.5):a)*w,cy+(s>=2?(s===2?-.5:.5):a)*l,z,"building")}});
     const trees=[[-24,-15],[-22,-21],[-20,-5],[-6,-22],[0,-20],[7,-18],[20,-20],[24,-15],[23,9],[20,16],[11,20],[6,19],[-9,19],[-24,14],[-22,21],[0,2]];
@@ -82,7 +82,7 @@
     const c=document.getElementById("point-cloud"),ctx=safeCtx(c);if(!ctx)return ()=>{};
     const points=data(),state={yaw:-.68,pitch:.63,zoom:1},base={...state},mode=document.getElementById("cloud-mode"),count=document.getElementById("cloud-count"),zoom=document.getElementById("cloud-zoom");
     const toggles=[...document.querySelectorAll("[data-cloud-class]")];
-    const active=new Set(["ground","building","vegetation"]);
+    const active=new Set(["ground","building","vegetation","road"]);
     let alive=true,queued=false;
     function paint(){
       if(!alive)return;queued=false;const [w,h]=sizeCanvas(c,ctx);ctx.clearRect(0,0,w,h);
