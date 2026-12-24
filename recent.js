@@ -1,12 +1,35 @@
+let genevaActive=0;
 let fgActive=0;
 let aletschActive=0;
 function renderRecentProjects(){
  const en=lang==="en";
  return `<section class="section alt recent-projects" id="recent-projects"><div class="wrap">
  ${heading(en?"GIS PORTFOLIO":"GIS PORTFOLIO",en?"Recent projects":"Noviji radovi",en?"Independent geospatial research · December 2026":"Samostalna geoprostorna istraživanja · decembar 2026.")}
- <div class="recent-nav"><a class="btn btn-secondary" href="#aletsch-glacier">${en?"Aletsch · Switzerland":"Aletsch · Švajcarska"}</a><a class="btn btn-secondary" href="#fruska-gora">${en?"Fruška Gora · Landslides":"Fruška gora · Klizišta"}</a><a class="btn btn-secondary" href="#novi-becej">${en?"Novi Bečej · Flooding":"Novi Bečej · Poplave"}</a></div>
- ${renderAletschProject()}${renderLandslideProject()}${renderFloodProject()}
+ <div class="recent-nav"><a class="btn btn-secondary" href="#geneva-lidar">${en?"Geneva · Urban LiDAR":"Ženeva · Urbani LiDAR"}</a><a class="btn btn-secondary" href="#aletsch-glacier">${en?"Aletsch · Switzerland":"Aletsch · Švajcarska"}</a><a class="btn btn-secondary" href="#fruska-gora">${en?"Fruška Gora · Landslides":"Fruška gora · Klizišta"}</a><a class="btn btn-secondary" href="#novi-becej">${en?"Novi Bečej · Flooding":"Novi Bečej · Poplave"}</a></div>
+ ${renderGenevaProject()}${renderAletschProject()}${renderLandslideProject()}${renderFloodProject()}
  </div></section>`;
+}
+function renderGenevaProject(){
+ const en=lang==="en",tr=(a,b)=>en?a:b;
+ const maps=[
+ ["geneva-lidar-final.webp",tr("3D urban analysis","3D urbana analiza"),tr("Urban surface model and roof-height classes with vegetation. The static 3D view uses a 4 m visualization grid and 2.5× vertical exaggeration.","Urbani model površine i klase visine krovova sa vegetacijom. Statički 3D prikaz koristi mrežu 4 m i vertikalno preuveličanje 2,5×.")],
+ ["geneva-classification.webp",tr("Point cloud classes","Klase oblaka tačaka"),tr("Visualization of the existing swisstopo point classification, sampled for display. Ground, vegetation, roofs and façades are distinguished using source class codes.","Vizualizacija postojeće swisstopo klasifikacije, uzorkovane radi prikaza. Teren, vegetacija, krovovi i fasade razlikuju se prema izvornim klasama.")],
+ ["geneva-elevation.webp",tr("Elevation models","Visinski modeli"),tr("DTM: bare-earth elevation; DSM: upper surface elevation; nDSM: height above the terrain; roof-height raster: height of roof-class cells.","DTM: visina terena; DSM: visina površine; nDSM: visina iznad terena; raster visine krovova: visina ćelija klase krovova.")],
+ ["geneva-quality.webp",tr("Quality assessment","Provera kvaliteta"),tr("Distance to observed terrain and residuals from an internal blocked hold-out test of the DTM interpolation.","Udaljenost od posmatranog terena i reziduali interne blokovske validacije interpolacije DTM-a.")]
+ ];
+ return `<article class="recent-project" id="geneva-lidar">
+ ${heading(tr("SWITZERLAND · URBAN LiDAR","ŠVAJCARSKA · URBANI LiDAR"),tr("Geneva — 3D urban LiDAR analysis","Ženeva — 3D urbana LiDAR analiza"),tr("Carouge · 2025 · Point cloud processing, urban morphology and elevation modelling","Carouge · 2025 · Obrada oblaka tačaka, urbana morfologija i visinsko modeliranje"))}
+ <div class="fg-gallery"><div class="fg-tabs" role="tablist" aria-label="${tr("LiDAR maps","LiDAR karte")}">${maps.map(([file,label],i)=>`<button type="button" id="geneva-tab-${i}" role="tab" aria-controls="geneva-panel-${i}" aria-selected="${genevaActive===i}" tabindex="${genevaActive===i?0:-1}" data-geneva-tab="${i}">${label}</button>`).join("")}</div>
+ ${maps.map(([file,label,caption],i)=>`<div class="fg-map-panel" id="geneva-panel-${i}" role="tabpanel" aria-labelledby="geneva-tab-${i}" ${genevaActive===i?"":"hidden"}>${studyCover(file,label,caption)}</div>`).join("")}
+ <div class="fg-gallery-controls"><button class="btn btn-secondary" type="button" data-geneva-step="-1" aria-label="${tr("Previous map","Prethodna karta")}">←</button><span id="geneva-position" aria-live="polite">${genevaActive+1} / ${maps.length}</span><button class="btn btn-secondary" type="button" data-geneva-step="1" aria-label="${tr("Next map","Sledeća karta")}">→</button><a class="btn btn-secondary" href="./geneva-interactive-3d.html" target="_blank" rel="noopener noreferrer">${tr("Explore interactive 3D ↗","Otvori interaktivni 3D ↗")}</a></div></div>
+ <div class="fg-metrics">${[[tr("18.71 M","18,71 miliona"),tr("Source LiDAR points","Izvorne LiDAR tačke")],["1 km²",tr("Study area · 1 m analytical grid","Područje · analitička mreža 1 m")],[tr("0.314 m","0,314 m"),tr("Internal DTM validation RMSE","RMSE interne validacije DTM-a")]].map(([n,l])=>`<div class="detail-card"><strong>${n}</strong><span>${l}</span></div>`).join("")}</div>
+ <div class="recent-details">
+ <article class="detail-card"><h3>${tr("Point cloud processing","Obrada oblaka tačaka")}</h3><p>${tr("Processed 18,712,468 LAS 1.4 / LAZ points from the official swissSURFACE3D tile 2499-1115 in CH1903+ / LV95 (EPSG:2056). Inspected metadata, quantified source classification and extracted ground, roof and vegetation subsets for raster processing.","Obrađeno je 18.712.468 LAS 1.4 / LAZ tačaka zvanične swissSURFACE3D ploče 2499-1115 u CH1903+ / LV95 (EPSG:2056). Provereni su metapodaci, izračunata statistika izvorne klasifikacije i izdvojene klase terena, krovova i vegetacije za rasterizaciju.")}</p><div class="pill-list"><span>Python</span><span>LiDAR</span><span>LAS / LAZ</span><span>Plotly</span></div></article>
+ <article class="detail-card"><h3>${tr("Source class distribution","Raspodela izvornih klasa")}</h3>${[[tr("Ground","Teren"),"45.20%"],[tr("Building roofs","Krovovi"),"28.97%"],[tr("Vegetation","Vegetacija"),"14.74%"],[tr("Building façades","Fasade"),"6.28%"],[tr("Unclassified","Neklasifikovano"),"4.70%"]].map(([l,n])=>`<div class="recent-weight"><strong>${l}</strong><span>${en?n:n.replace(".",",")}</span></div>`).join("")}<p>${tr("Remaining points include water, bridges and utility infrastructure.","Preostale tačke uključuju vodu, mostove i komunalnu infrastrukturu.")}</p></article>
+ <article class="detail-card"><h3>${tr("Elevation and urban morphology","Visinski modeli i urbana morfologija")}</h3><p>${tr("Rasterized the classified point cloud to a 1 m grid; derived DTM, DSM, normalized DSM and class-specific roof and vegetation height rasters. Ground gaps were filled using inverse distance weighting (IDW). Maximum roof-cell height: 66.26 m; mean roof-cell height: 12.36 m. DTM coverage: 99.89% (67.08% observed, 32.81% interpolated).","Klasifikovani oblak rasterizovan je na mreži 1 m; izvedeni su DTM, DSM, normalizovani DSM i rasteri visina krovova i vegetacije. Praznine terena popunjene su IDW interpolacijom. Maksimalna visina ćelije krova: 66,26 m; prosečna: 12,36 m. Pokrivenost DTM-a: 99,89% (67,08% posmatrano, 32,81% interpolirano).")}</p></article>
+ <article class="detail-card"><h3>${tr("Internal quality assessment","Interna provera kvaliteta")}</h3><p>${tr("Spatial blocked hold-out: 66,716 observed terrain cells, 100% prediction coverage. MAE 0.117 m, RMSE 0.314 m, 95th percentile absolute error 0.467 m. This measures interpolation performance against withheld source observations, not absolute survey accuracy.","Prostorna blokovska validacija: 66.716 posmatranih ćelija terena, 100% pokrivenost predikcijom. MAE 0,117 m, RMSE 0,314 m, 95. percentil apsolutne greške 0,467 m. Ovo meri performanse interpolacije prema izdvojenim izvornim opservacijama, a ne apsolutnu geodetsku tačnost.")}</p><p>${tr("Source: swisstopo swissSURFACE3D, catalogue year 2025, tile 2499-1115.","Izvor: swisstopo swissSURFACE3D, godina kataloga 2025, ploča 2499-1115.")}</p></article>
+ </div><p class="note">${tr("Independent portfolio analysis using existing source point classes, not a new point classification. Interpolated terrain under buildings is estimated; roof-cell heights are not individual building survey measurements. Not an official swisstopo product.","Samostalna portfolio analiza postojećih izvornih klasa tačaka, a ne nova klasifikacija. Interpolirani teren ispod zgrada je procenjen; visine ćelija krovova nisu geodetska merenja pojedinačnih objekata. Nije zvanični proizvod swisstopo.")}</p>
+ </article>`;
 }
 function renderAletschProject(){
  const en=lang==="en",tr=(a,b)=>en?a:b;
@@ -62,6 +85,18 @@ function renderLandslideProject(){
  </article>`;
 }
 function bindRecentProjects(){
+ const gtabs=[...document.querySelectorAll("[data-geneva-tab]")];
+ function selectGeneva(i,focus=false){
+  genevaActive=(i+gtabs.length)%gtabs.length;
+  gtabs.forEach((b,j)=>{b.setAttribute("aria-selected",String(j===genevaActive));b.tabIndex=j===genevaActive?0:-1;document.getElementById("geneva-panel-"+j).hidden=j!==genevaActive;});
+  const active=document.getElementById("geneva-panel-"+genevaActive);
+  active.classList.remove("fg-enter");void active.offsetWidth;active.classList.add("fg-enter");
+  document.getElementById("geneva-position").textContent=(genevaActive+1)+" / "+gtabs.length;
+  if(focus)gtabs[genevaActive].focus();
+ }
+ gtabs.forEach((b,i)=>{b.addEventListener("click",()=>selectGeneva(i));b.addEventListener("keydown",e=>{const n={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:gtabs.length-1}[e.key];if(n!==undefined){e.preventDefault();selectGeneva(n,true)}})});
+ document.querySelectorAll("[data-geneva-step]").forEach(b=>b.addEventListener("click",()=>selectGeneva(genevaActive+Number(b.dataset.genevaStep))));
+
  const atabs=[...document.querySelectorAll("[data-aletsch-tab]")];
  function selectAletsch(i,focus=false){
   aletschActive=(i+atabs.length)%atabs.length;
@@ -90,4 +125,5 @@ function bindRecentProjects(){
  }));
  document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){const body=d.querySelector("div");if(body){body.classList.remove("fg-enter");void body.offsetWidth;body.classList.add("fg-enter")}}}));
 }
+
 
