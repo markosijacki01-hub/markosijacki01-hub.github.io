@@ -148,10 +148,15 @@
       if(!alive)return;
       ctx.clearRect(0,0,w,h);
       if(hexTexture){const fade=ctx.createLinearGradient(0,0,w,0);fade.addColorStop(0,"#73737303");fade.addColorStop(.48,"#72727213");fade.addColorStop(1,"#8d8d8d32");ctx.strokeStyle=fade;ctx.lineWidth=.65;ctx.stroke(hexTexture)}
-      const scan=reduceMotion?w*.63:(t*.065)%(w+240)-120;
+      const scan=reduceMotion?w*.63:(t*.24)%(w+240)-120;
+      ctx.save();
+      if(!reduceMotion){
+        ctx.translate(w*.5+w*.032*Math.sin(t*.00075),h*.5+h*.023*Math.cos(t*.00085));
+        ctx.scale(1.09,1.09);ctx.translate(-w*.5,-h*.5);
+      }
       ctx.lineWidth=.85;
       for(let k=0;k<segments.length;k++){
-        const set=segments[k];ctx.strokeStyle=k%5===0?"rgba(239,55,41,.34)":"rgba(223,52,38,.17)";ctx.beginPath();
+        const set=segments[k];ctx.strokeStyle=k%5===0?"rgba(239,55,41,.46)":"rgba(223,52,38,.24)";ctx.beginPath();
         for(const [a,b] of set.paths){ctx.moveTo(...a);ctx.lineTo(...b)}ctx.stroke();
         // The sweep lights segments and survey vertices in sequence, like digitizing contour lines.
         if(!reduceMotion){ctx.lineWidth=1.35;ctx.strokeStyle="rgba(255,72,51,.7)";ctx.beginPath();for(let j=0;j<set.paths.length;j++){const [a,b]=set.paths[j],x=(a[0]+b[0])*.5;if(Math.abs(x-scan)>55)continue;ctx.moveTo(...a);ctx.lineTo(...b);if((j+k)%11===0){ctx.fillStyle="#ff6856";ctx.fillRect(a[0]-1.3,a[1]-1.3,2.6,2.6)}}ctx.stroke()}
@@ -159,9 +164,11 @@
       // Illustrative cartographic network: river and roads, not measurements.
       const water=new Path2D(); for(let i=0;i<=120;i++){const u=i/120, yy=u*h,xx=w*(.26+.075*Math.sin(u*7.2)+.028*Math.cos(u*17)); i?water.lineTo(xx,yy):water.moveTo(xx,yy)}
       ctx.strokeStyle="rgba(255,69,80,.065)";ctx.lineWidth=9;ctx.stroke(water);ctx.strokeStyle="rgba(255,83,86,.23)";ctx.lineWidth=1.8;ctx.stroke(water);
-      const road=new Path2D();road.moveTo(w*.05,h*.81);road.bezierCurveTo(w*.30,h*.71,w*.51,h*.35,w*.92,h*.18);ctx.setLineDash([5,9]);ctx.strokeStyle="rgba(255,103,100,.19)";ctx.lineWidth=1;ctx.stroke(road);ctx.setLineDash([]);
+      if(!reduceMotion){ctx.setLineDash([3,16]);ctx.lineDashOffset=-t*.055;ctx.strokeStyle="rgba(255,108,93,.62)";ctx.lineWidth=2;ctx.stroke(water);ctx.setLineDash([]);ctx.lineDashOffset=0;}
+      const road=new Path2D();road.moveTo(w*.05,h*.81);road.bezierCurveTo(w*.30,h*.71,w*.51,h*.35,w*.92,h*.18);ctx.setLineDash([5,9]);ctx.lineDashOffset=reduceMotion?0:-t*.045;ctx.strokeStyle="rgba(255,103,100,.33)";ctx.lineWidth=1;ctx.stroke(road);ctx.setLineDash([]);ctx.lineDashOffset=0;
       for(let k=0;k<4;k++){const r=new Path2D(), y=h*(.18+k*.20);r.moveTo(w*.49,y);r.lineTo(w*.63,y+h*.06);r.lineTo(w*.82,y-h*.04);ctx.strokeStyle="rgba(255,98,94,.12)";ctx.stroke(r)}
-      if(!reduceMotion){const grad=ctx.createLinearGradient(scan-45,0,scan+45,0);grad.addColorStop(0,"rgba(239,48,37,0)");grad.addColorStop(.5,"rgba(239,48,37,.11)");grad.addColorStop(1,"rgba(239,48,37,0)");ctx.fillStyle=grad;ctx.fillRect(scan-45,0,90,h);ctx.strokeStyle="rgba(255,73,50,.27)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(scan,0);ctx.lineTo(scan,h);ctx.stroke()}
+      ctx.restore();
+      if(!reduceMotion){const grad=ctx.createLinearGradient(scan-45,0,scan+45,0);grad.addColorStop(0,"rgba(239,48,37,0)");grad.addColorStop(.5,"rgba(239,48,37,.17)");grad.addColorStop(1,"rgba(239,48,37,0)");ctx.fillStyle=grad;ctx.fillRect(scan-45,0,90,h);ctx.strokeStyle="rgba(255,73,50,.27)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(scan,0);ctx.lineTo(scan,h);ctx.stroke()}
     }
     const ro=new ResizeObserver(()=>{build();paint(performance.now())});ro.observe(c);const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting});io.observe(c);
     build();paint(0);function tick(t){if(!alive)return;if(visible&&t-last>30){last=t;paint(t)}raf=requestAnimationFrame(tick)}if(!reduceMotion)raf=requestAnimationFrame(tick);return ()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();io.disconnect()};
