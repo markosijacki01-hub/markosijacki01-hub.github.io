@@ -1,11 +1,32 @@
 let fgActive=0;
+let aletschActive=0;
 function renderRecentProjects(){
  const en=lang==="en";
  return `<section class="section alt recent-projects" id="recent-projects"><div class="wrap">
  ${heading(en?"GIS PORTFOLIO":"GIS PORTFOLIO",en?"Recent projects":"Noviji radovi",en?"Independent geospatial research · December 2026":"Samostalna geoprostorna istraživanja · decembar 2026.")}
- <div class="recent-nav"><a class="btn btn-secondary" href="#fruska-gora">${en?"Fruška Gora · Landslides":"Fruška gora · Klizišta"}</a><a class="btn btn-secondary" href="#novi-becej">${en?"Novi Bečej · Flooding":"Novi Bečej · Poplave"}</a></div>
- ${renderLandslideProject()}${renderFloodProject()}
+ <div class="recent-nav"><a class="btn btn-secondary" href="#aletsch-glacier">${en?"Aletsch · Switzerland":"Aletsch · Švajcarska"}</a><a class="btn btn-secondary" href="#fruska-gora">${en?"Fruška Gora · Landslides":"Fruška gora · Klizišta"}</a><a class="btn btn-secondary" href="#novi-becej">${en?"Novi Bečej · Flooding":"Novi Bečej · Poplave"}</a></div>
+ ${renderAletschProject()}${renderLandslideProject()}${renderFloodProject()}
  </div></section>`;
+}
+function renderAletschProject(){
+ const en=lang==="en",tr=(a,b)=>en?a:b;
+ const maps=[
+ ["aletsch-glacier-final.webp",tr("50 years of glacier retreat","50 godina povlačenja glečera"),tr("Blue: ice mapped in both 1973 and 2023. Orange: 1973-only extent. Yellow: 2023-only extent. The dashed outline shows 2017. The hillshade represents modern terrain.","Plavo: led kartiran 1973. i 2023. Narandžasto: obuhvat samo 1973. Žuto: obuhvat samo 2023. Isprekidana linija prikazuje 2017. Senčenje predstavlja savremeni reljef.")],
+ ["aletsch-glacier-3d.webp",tr("3D terrain and historical ice outlines","3D reljef i istorijske granice leda"),tr("Historical glacier outlines draped over swissALTI3D terrain from 2024–2025; approximately 60 m visualization grid. The view is not a reconstruction of historical ice thickness.","Istorijske granice glečera prikazane preko swissALTI3D reljefa iz 2024–2025; mreža vizualizacije oko 60 m. Prikaz nije rekonstrukcija istorijske debljine leda.")]
+ ];
+ return `<article class="recent-project" id="aletsch-glacier">
+ ${heading(tr("SWITZERLAND · GLACIER CHANGE","ŠVAJCARSKA · PROMENE GLEČERA"),tr("Aletsch Glacier — 50 years of retreat","Glečer Aletsch — 50 godina povlačenja"),tr("Bernese Alps · 1973–2023 · Inventory-based change detection and 3D terrain visualization","Bernski Alpi · 1973–2023 · Analiza promena na osnovu inventara i 3D vizualizacija reljefa"))}
+ <div class="fg-gallery"><div class="fg-tabs" role="tablist" aria-label="${tr("Glacier maps","Karte glečera")}">${maps.map(([file,label],i)=>`<button type="button" id="aletsch-tab-${i}" role="tab" aria-controls="aletsch-panel-${i}" aria-selected="${aletschActive===i}" tabindex="${aletschActive===i?0:-1}" data-aletsch-tab="${i}">${label}</button>`).join("")}</div>
+ ${maps.map(([file,label,caption],i)=>`<div class="fg-map-panel" id="aletsch-panel-${i}" role="tabpanel" aria-labelledby="aletsch-tab-${i}" ${aletschActive===i?"":"hidden"}>${studyCover(file,label,caption)}</div>`).join("")}
+ <div class="fg-gallery-controls"><button class="btn btn-secondary" type="button" data-aletsch-step="-1" aria-label="${tr("Previous map","Prethodna karta")}">←</button><span id="aletsch-position" aria-live="polite">${aletschActive+1} / 2</span><button class="btn btn-secondary" type="button" data-aletsch-step="1" aria-label="${tr("Next map","Sledeća karta")}">→</button><a class="btn btn-secondary" href="./aletsch-interactive-3d.html" target="_blank" rel="noopener noreferrer">${tr("Explore interactive 3D ↗","Otvori interaktivni 3D ↗")}</a></div></div>
+ <div class="fg-metrics">${[[tr("−12.51%","−12,51%"),tr("Net mapped area change","Neto promena kartirane površine")],[tr("−10.834 km²","−10,834 km²"),tr("Net area loss · 1973–2023","Neto gubitak površine · 1973–2023")],["50",tr("Years between observations","Godina između posmatranja")]].map(([n,l])=>`<div class="detail-card"><strong>${n}</strong><span>${l}</span></div>`).join("")}</div>
+ <div class="recent-details">
+ <article class="detail-card"><h3>${tr("Methodology","Metodologija")}</h3><p>${tr("Matched the Grosser Aletschgletscher inventory polygons using the glacier identifier B36-26 and historical spatial overlap. Reprojected outlines to CH1903+ / LV95 (EPSG:2056), calculated planimetric areas and used polygon intersection and difference to identify common and changed ice extent.","Povezani su poligoni glečera Grosser Aletschgletscher prema identifikatoru B36-26 i istorijskom prostornom preklopu. Granice su usklađene u CH1903+ / LV95 (EPSG:2056), izračunate su planimetrijske površine, a presekom i razlikom poligona utvrđeni su zajednički i promenjeni obuhvati leda.")}</p><div class="pill-list"><span>Python</span><span>GeoPandas</span><span>Rasterio</span><span>Matplotlib</span><span>Plotly</span></div></article>
+ <article class="detail-card"><h3>${tr("Measured inventory areas","Izračunate površine inventara")}</h3>${[["1973","86.628"],["2017","78.494"],["2023","75.794"]].map(([y,a])=>`<div class="recent-weight"><strong>${y}</strong><span>${en?a:a.replace(".",",")} km²</span></div>`).join("")}<p>${tr("Common extent: 75.491 km²; 1973-only: 11.138 km²; 2023-only: 0.303 km². Values are rounded independently.","Zajednički obuhvat: 75,491 km²; samo 1973: 11,138 km²; samo 2023: 0,303 km². Vrednosti su nezavisno zaokružene.")}</p></article>
+ <article class="detail-card"><h3>${tr("Terrain and visualization","Reljef i vizualizacija")}</h3><p>${tr("Mosaicked 494 official swissALTI3D tiles (2 m source resolution; acquired 2024–2025) to a 10 m output terrain grid with 100% valid raster coverage. Produced a hillshade, a static 3D view and a rotatable Plotly 3D model.","Spojene su 494 zvanične swissALTI3D ploče (izvorna rezolucija 2 m; snimanje 2024–2025) u izlaznu mrežu reljefa od 10 m sa 100% validnom pokrivenošću rastera. Izrađeni su senčenje, statičan 3D prikaz i rotirajući Plotly 3D model.")}</p></article>
+ <article class="detail-card"><h3>${tr("Data sources","Izvori podataka")}</h3><p><a href="https://doi.glamos.ch/data/inventory/inventory_sgi1973_r1976.html" target="_blank" rel="noopener noreferrer">GLAMOS SGI 1973</a> · <a href="https://doi.glamos.ch/data/inventory/inventory_sgi2016_r2020.html" target="_blank" rel="noopener noreferrer">SGI 2016</a> (2017 ${tr("acquisition","snimanje")}) · <a href="https://doi.glamos.ch/data/inventory/inventory_sgi2023_r2026.html" target="_blank" rel="noopener noreferrer">SGI 2023</a> · <a href="https://www.swisstopo.admin.ch/en/height-model-swissalti3d" target="_blank" rel="noopener noreferrer">swisstopo swissALTI3D</a> · <a href="https://www.geonames.org/export/" target="_blank" rel="noopener noreferrer">GeoNames</a>.</p></article>
+ </div><p class="note">${tr("Independent portfolio analysis of official inventory outlines, not an official GLAMOS assessment. Planimetric area change is not ice volume or mass balance. The 2023-only extent may reflect mapping differences, not necessarily glacier advance. Historical outlines are displayed on modern terrain.","Samostalna portfolio analiza zvaničnih granica inventara, a ne zvanična GLAMOS procena. Planimetrijska promena površine nije promena zapremine leda niti maseni bilans. Obuhvat samo iz 2023. može biti posledica razlika u kartiranju, a ne nužno napredovanja glečera. Istorijske granice prikazane su na savremenom reljefu.")}</p>
+ </article>`;
 }
 function renderLandslideProject(){
  const en=lang==="en", tr=(a,b)=>en?a:b;
@@ -41,6 +62,17 @@ function renderLandslideProject(){
  </article>`;
 }
 function bindRecentProjects(){
+ const atabs=[...document.querySelectorAll("[data-aletsch-tab]")];
+ function selectAletsch(i,focus=false){
+  aletschActive=(i+atabs.length)%atabs.length;
+  atabs.forEach((b,j)=>{b.setAttribute("aria-selected",String(j===aletschActive));b.tabIndex=j===aletschActive?0:-1;document.getElementById("aletsch-panel-"+j).hidden=j!==aletschActive;});
+  const active=document.getElementById("aletsch-panel-"+aletschActive);
+  active.classList.remove("fg-enter");void active.offsetWidth;active.classList.add("fg-enter");
+  document.getElementById("aletsch-position").textContent=(aletschActive+1)+" / "+atabs.length;
+  if(focus)atabs[aletschActive].focus();
+ }
+ atabs.forEach((b,i)=>{b.addEventListener("click",()=>selectAletsch(i));b.addEventListener("keydown",e=>{const n={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:atabs.length-1}[e.key];if(n!==undefined){e.preventDefault();selectAletsch(n,true)}})});
+ document.querySelectorAll("[data-aletsch-step]").forEach(b=>b.addEventListener("click",()=>selectAletsch(aletschActive+Number(b.dataset.aletschStep))));
  const tabs=[...document.querySelectorAll("[data-fg-tab]")];
  function select(i,focus=false){
   fgActive=(i+tabs.length)%tabs.length;
