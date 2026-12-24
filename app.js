@@ -106,12 +106,12 @@ function renderEnergy(){
 }
 
 let selectedCategory=null;
-const categoryAnchors={master:["slano"],recent:["recent-projects","aletsch-glacier","fruska-gora","novi-becej"],studies:["archive-projects","zaovine","energy","planning"]};
+const categoryAnchors={master:["slano"],recent:["recent-projects","geneva-lidar","aletsch-glacier","fruska-gora","novi-becej"],studies:["archive-projects","zaovine","energy","planning"]};
 function renderProjectSelector(){
  const en=lang==="en";
  const categories=[
  ["master","terrain.jpeg",en?"Master’s thesis":"Master rad",en?"Slano Kopovo — dark-sky suitability and conservation":"Slano Kopovo — pogodnost za astronomski turizam i zaštita prirode",en?"1 research project":"1 istraživački rad"],
- ["recent","aletsch-glacier-final.webp",en?"Recent projects":"Noviji projekti",en?"Glacier retreat, landslides and floods · Python & GIS":"Povlačenje glečera, klizišta i poplave · Python i GIS",en?"3 projects":"3 projekta"],
+ ["recent","geneva-lidar-final.webp",en?"Recent projects":"Noviji projekti",en?"Urban LiDAR, glacier retreat, landslides and floods · Python & GIS":"Urbani LiDAR, povlačenje glečera, klizišta i poplave · Python i GIS",en?"4 projects":"4 projekta"],
  ["studies","zaovine__terrain-3d.jpeg",en?"University projects":"Projekti tokom studija",en?"Environmental analysis, regional development and spatial planning":"Analiza životne sredine, regionalni razvoj i prostorno planiranje",en?"3 projects":"3 projekta"]
  ];
  return `<section class="section work-selector" id="projects"><div class="wrap"><div class="selector-heading"><div><div class="eyebrow">${en?"PORTFOLIO":"PORTFOLIO"}</div><h2>${en?"My work":"Moji radovi"}</h2></div><p>${en?"Choose a collection to explore the maps, methods and results.":"Izaberi kategoriju i istraži karte, metodologiju i rezultate."}</p></div>
@@ -220,3 +220,4 @@ $("map-dialog").addEventListener("click",e=>{if(e.target===$("map-dialog"))$("ma
 $("menu-toggle").addEventListener("click",()=>{const isOpen=$("nav").classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",isOpen)});
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("portfolio-lang",lang)}catch(e){}render()}));
 render();
+
