@@ -142,14 +142,19 @@ function renderProjectCards(){
  const cards=[["zaovine__terrain-3d.jpeg",lang==="en"?"Zaovine Lake — Geospatial Analysis":"Zaovinsko jezero — geoprostorna analiza",v.zaovineShort,"#zaovine"],["banat__population-2022.png",b.title,b.subtitle,"#energy"],["planning__corridor-extent.jpeg",lang==="en"?"Spatial planning — Smile of Vojvodina":"Prostorno planiranje — Osmeh Vojvodine",lang==="en"?"Infrastructure corridor review":"Analiza infrastrukturnog koridora","#planning"]];
  return `<section class="section project-overview" id="archive-projects"><div class="wrap">${heading(lang==="en"?"ACADEMIC WORK":"AKADEMSKI RADOVI",lang==="en"?"Projects during university studies":"Projekti tokom studija",lang==="en"?"Environmental monitoring, development indicators and spatial planning.":"Praćenje životne sredine, razvojni pokazatelji i prostorno planiranje.")}<div class="project-tiles three-projects">${cards.map(([url,name,desc,link])=>'<a class="project-tile" href="'+link+'"><div class="project-tile-image"><img src="'+A+url+'" alt="'+name+'" loading="lazy"></div><div class="project-tile-copy"><div><h3>'+name+'</h3><p>'+desc+'</p></div><span>'+v.seeProject+'</span></div></a>').join("")}</div></div></section>`;
 }
-function renderLab(){const v=visualText[lang];return `<section class="section lab-section" id="lab"><div class="wrap">${heading(v.labTag,v.labTitle,v.labIntro)}
-<article class="lab-demo"><div class="lab-demo-heading"><div><h3>${v.cloudTitle}</h3><p>${v.cloudNote}</p></div><div class="cloud-count"><strong id="cloud-count">—</strong><span>${v.cloudCount}</span></div></div><div class="lab-workspace"><div class="lab-canvas-panel"><canvas id="point-cloud" tabindex="0" aria-label="${v.cloudTitle}. ${v.cloudHint}"></canvas><div class="canvas-hint">${v.cloudHint}</div></div><div class="lab-side"><label class="lab-label" for="cloud-mode">${v.cloudColor}</label><select id="cloud-mode"><option value="classification">${v.classify}</option><option value="elevation">${v.elevation}</option><option value="intensity">${v.intensity}</option></select><div class="lab-label">${v.layers}</div><div class="class-list">${[["ground",v.ground,"#79b7bd"],["building",v.building,"#f5ca81"],["vegetation",v.vegetation,"#73e0a1"],["road",v.road,"#b5a1ef"]].map(([id,label,col])=>'<label><input type="checkbox" data-cloud-class="'+id+'" checked><i style="background:'+col+'"></i><span>'+label+'</span></label>').join("")}</div><label for="cloud-zoom" class="lab-label">${v.zoom}</label><input id="cloud-zoom" class="lab-range" type="range" min=".65" max="2" step=".05" value="1"><button class="btn btn-secondary lab-reset" id="cloud-reset">${v.reset}</button></div></div><p class="lab-description">${v.cloudExplain}</p></article>
-${renderWorkflowDemos()}
-</div></section>`}
+function renderLab(){
+ const en=lang==="en",tr=(a,b)=>en?a:b;
+ const teams=[
+ [tr("LiDAR classification","LiDAR klasifikacija"),tr("Classification of point clouds into man-made objects, vegetation and road surfaces.","Klasifikacija oblaka tačaka na veštačke objekte (man-made), vegetaciju i putne površine.")],
+ [tr("Feature extraction & digitization","Ekstrakcija i digitalizacija objekata"),tr("Capturing coordinates and digitizing point features, including parking locations and manholes.","Unos koordinata i digitalizacija tačkastih objekata, uključujući parkinge i šahtove.")],
+ [tr("Matching & object validation","Matching i validacija objekata"),tr("Matching mapped features in MicroStation with reference imagery and verifying the type of infrastructure objects, including overpasses and underpasses.","Prostorno podudaranje kartiranih objekata u MicroStation-u sa referentnim snimcima i provera vrste infrastrukturnih objekata, uključujući nadvožnjake i podvožnjake.")]
+ ];
+ return `<section class="section lab-section" id="lab"><div class="wrap">${heading(tr("PROFESSIONAL GEODATA EXPERIENCE","PROFESIONALNO ISKUSTVO SA GEOPODACIMA"),tr("GIS, LiDAR & geodetic data processing","GIS, LiDAR i obrada geodetskih podataka"),tr("DataDEV · Experience across three teams","DataDEV · Iskustvo u tri tima"))}<div class="fg-metrics">${teams.map(([h,p])=>`<article class="detail-card"><h3>${h}</h3><p>${p}</p></article>`).join("")}</div></div></section>`;
+}
 
 function render(){
  const t=text[lang]; document.documentElement.lang=lang==="sr"?"sr-Latn":"en";
- $("nav").innerHTML=[["projects",t.nav[0]],["lab",visualText[lang].labNav],["about",t.nav[1]],["skills",t.nav[2]],["experience",t.nav[3]],["contact",t.nav[4]]].map(([id,label])=>'<a href="#'+id+'">'+label+'</a>').join("");
+ $("nav").innerHTML=[["projects",t.nav[0]],["lab",lang==="en"?"Geodata":"Geopodaci"],["about",t.nav[1]],["skills",t.nav[2]],["experience",t.nav[3]],["contact",t.nav[4]]].map(([id,label])=>'<a href="#'+id+'">'+label+'</a>').join("");
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
  $("main").innerHTML=`
  <section class="hero" id="top"><canvas id="contour-field" aria-hidden="true"></canvas><div class="wrap hero-grid">
@@ -188,7 +193,6 @@ function render(){
  document.querySelectorAll("[data-extra-map]:not(#banat-layer [data-extra-map])").forEach(b=>b.addEventListener("click",()=>openExtraMap(b)));
  bindRecentProjects();
  bindCollections();
- bindWorkflowDemos();
  if(typeof window!=="undefined"&&window.initPortfolioVisuals)window.initPortfolioVisuals();
 }
 function renderMap(){
