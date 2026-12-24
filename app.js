@@ -121,7 +121,7 @@ function setCategory(key,scroll=false){
  selectedCategory=key;
  document.querySelectorAll("[data-category]").forEach(b=>{b.setAttribute("aria-expanded",String(b.dataset.category===key));b.querySelector(".collection-open span").textContent=b.dataset.category===key?"−":"＋"});
  document.querySelectorAll("[data-collection]").forEach(p=>{p.hidden=p.dataset.collection!==key;});
- if(key){const p=document.getElementById("collection-"+key);p.classList.remove("section-enter");void p.offsetWidth;p.classList.add("section-enter");if(scroll)p.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
+ if(key){const p=document.getElementById("collection-"+key);p.classList.remove("section-enter");void p.offsetWidth;p.classList.add("section-enter");if(scroll){const calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;setTimeout(()=>{if(selectedCategory===key)p.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});},calm?0:140);}}
 }
 function categoryFromHash(){const id=location.hash.slice(1);return Object.keys(categoryAnchors).find(k=>categoryAnchors[k].includes(id))||null;}
 function bindCollections(){
@@ -157,9 +157,9 @@ function render(){
  $("nav").innerHTML=[["projects",t.nav[0]],["lab",lang==="en"?"Geodata":"Geopodaci"],["about",t.nav[1]],["skills",t.nav[2]],["experience",t.nav[3]],["contact",t.nav[4]]].map(([id,label])=>'<a href="#'+id+'">'+label+'</a>').join("");
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
  $("main").innerHTML=`
- <section class="hero" id="top"><canvas id="contour-field" aria-hidden="true"></canvas><div class="wrap hero-grid">
+ <section class="hero" id="top"><canvas class="terrain-wireframe" id="hero-terrain" aria-hidden="true"></canvas><div class="wrap hero-grid">
  <div class="hero-portrait-wrap"><figure class="hero-portrait"><img src="${A}marko-original.jpeg" alt="Marko Šijački"><span class="photo-corner tl"></span><span class="photo-corner tr"></span><span class="photo-corner bl"></span><span class="photo-corner br"></span></figure></div>
- <div class="hero-copy"><div class="eyebrow">${t.heroTag}</div><h1 class="hero-wordmark"><span class="wordmark-first">Marko</span><span class="wordmark-last">Šijački</span></h1><p class="role">${t.role}</p><p class="lede">${t.hero}</p><div class="actions"><a class="btn btn-primary" href="#projects">${lang==="en"?"Explore my work":"Pogledaj moje radove"}</a>${cvLink(t)}</div><p class="loc"><span class="pin" aria-hidden="true">◉</span>${t.loc}</p></div>
+ <div class="hero-copy"><div class="eyebrow">${t.heroTag}</div><h1 class="hero-wordmark"><span class="wordmark-first">Marko</span><span class="wordmark-last">Šijački</span></h1><p class="role">${t.role}</p><p class="lede">${t.hero}</p><div class="actions"><a class="btn btn-primary" href="#projects">${lang==="en"?"Explore my work":"Pogledaj moje radove"}</a>${cvLink(t)}<a class="btn btn-secondary" href="#contact">${lang==="en"?"Contact":"Kontakt"}</a></div><p class="loc"><span class="pin" aria-hidden="true">◉</span>${t.loc}</p></div>
  </div></section>
  ${renderProjectSelector()}
  <div class="collection-panel" id="collection-master" data-collection="master" hidden>
@@ -220,4 +220,5 @@ $("map-dialog").addEventListener("click",e=>{if(e.target===$("map-dialog"))$("ma
 $("menu-toggle").addEventListener("click",()=>{const isOpen=$("nav").classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",isOpen)});
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("portfolio-lang",lang)}catch(e){}render()}));
 render();
+
 
