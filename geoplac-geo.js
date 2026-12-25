@@ -57,9 +57,20 @@ async function analyze(poly,m){
  let radius=1500,west=Math.min(...poly.map(p=>p[0])),east=Math.max(...poly.map(p=>p[0])),south=Math.min(...poly.map(p=>p[1])),north=Math.max(...poly.map(p=>p[1]))
  let [l,t]=tile([west-radius/m.X,north+radius/m.Y]),[r,b]=tile([east+radius/m.X,south-radius/m.Y]),jobs=[]
  for(let x=l;x<=r;x++)for(let y=t;y<=b;y++)jobs.push(getTile(x,y).then(data=>({data,x,y})))
- let all=await Promise.allSettled(jobs),fail=all.filter(a=>a.status==='rejected').length,ans=[{d:radius},{d:radius},{d:radius}]
+ let all=await Promise.allSettled(jobs),fail=all.filter(a=>a.status==='rejected').length,ans=Array.from({length:8},()=>({d:radius}))
  for(let a of all)if(a.status==='fulfilled'){
  let {data,x,y}=a.value
+ let poi=data.poi
+ for(let i=0;i<(poi?.length||0);i++){
+  let f=poi.feature(i),q=f.properties,v=q.subclass||q.class
+  let j=({school:3,pharmacy:4,bus_stop:5,bus_station:5,tram_stop:5,halt:5,clinic:6,hospital:6,fuel:7})[v]??(q.class==='railway'&&v==='station'?5:null)
+  if(!Number.isInteger(j)||f.type!==1)continue
+  let g=f.toGeoJSON(x,y,14).geometry
+  for(let coord of g.type==='Point'?[g.coordinates]:g.coordinates){
+   let pt=m.xy(coord),out=m.nearest([[pt]],false,ans[j])
+   if(out!==ans[j])ans[j]={...out,v,name:q['name:sr-Latn']||q['name:latin']||q.name,pt}
+  }
+ }
  for(let k of ['waterway','water','landcover','transportation']){
  let layer=data[k];if(!layer)continue
  for(let i=0;i<layer.length;i++){
@@ -73,4 +84,63 @@ async function analyze(poly,m){
  }
  }
  return {ans,fail,total:all.length}
+}
+
+function nearestPlace(places,m){
+ let best={d:Infinity}
+ for(let [name,y,x] of places){
+  const pt=m.xy([+x,+y])
+  if(Math.hypot(...pt)>best.d+m.len/2)continue
+  let o=m.nearest([[pt]],false,best)
+  if(o!==best)best={...o,name,pt}
+ }
+ return best
+}
+
+const demCache=new Map()
+async function gridData(x,y){
+ const key=x+'-'+y
+ if(demCache.has(key))return demCache.get(key)
+ const work=(async()=>{
+  const local=['2277-1463','2276-1463','2274-1485','2274-1484','2273-1485','2273-1484'].includes(key)
+  const url=local?'geoplac-dem-'+key+'.png':'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/'+x+'/'+y+'.png'
+  const res=await fetch(url,{signal:AbortSignal.timeout(12000)})
+  if(!res.ok)throw Error('DEM')
+  const img=await createImageBitmap(await res.blob(),{colorSpaceConversion:'none'})
+  if(img.width!==256||img.height!==256)throw Error('DEM')
+  const c=document.createElement('canvas');c.width=c.height=256
+  const ctx=c.getContext('2d');ctx.drawImage(img,0,0);img.close()
+  return ctx.getImageData(0,0,256,256).data
+ })()
+ if(demCache.size>=20)demCache.delete(demCache.keys().next().value)
+ demCache.set(key,work);work.catch(()=>demCache.delete(key));return work
+}
+function gradient(w,e,n,s,dx,dy){
+ const gx=(e-w)/(2*dx),gy=(n-s)/(2*dy)
+ return [Math.atan(Math.hypot(gx,gy))/rad,gx,gy]
+}
+async function terrain(p,m){
+ const size=256*4096,project=([x,y])=>[(x+180)*size/360,(1-Math.asinh(Math.tan(y*rad))/Math.PI)*size/2]
+ const ring=p.map(project),xs=ring.map(t=>t[0]),ys=ring.map(t=>t[1])
+ const l=Math.floor(Math.min(...xs)),r=Math.floor(Math.max(...xs)),t=Math.floor(Math.min(...ys)),b=Math.floor(Math.max(...ys))
+ const tiles={},requests=[]
+ for(let x=(l-1)>>8;x<=((r+1)>>8);x++)for(let y=(t-1)>>8;y<=((b+1)>>8);y++)requests.push(gridData(x,y).then(data=>tiles[x+':'+y]=data))
+ await Promise.all(requests)
+ function z(x,y){
+  let a=tiles[(x>>8)+':'+(y>>8)],j=4*((y%256)*256+x%256)
+  let h=a[j]*256+a[j+1]+a[j+2]/256-32768
+  if(!Number.isFinite(h)||h < -50||h>3200)throw Error('DEM')
+  return h
+ }
+ const dx=m.X*360/size,dy=m.Y*Math.cos(p[0][1]*rad)*360/size
+ let heights=[],sl=0,gx=0,gy=0
+ for(let y=t;y<=b;y++)for(let x=l;x<=r;x++)if(inside([x+.5,y+.5],ring)){
+  heights.push(z(x,y))
+  let g=gradient(z(x-1,y),z(x+1,y),z(x,y-1),z(x,y+1),dx,dy)
+  sl+=g[0];gx+=g[1];gy+=g[2]
+ }
+ const count=heights.length
+ if(!count)heights.push(z(...ring[0].map(Math.floor)))
+ const aspect=(Math.atan2(-gx,-gy)/rad+360)%360
+ return {mean:heights.reduce((a,h)=>a+h,0)/heights.length,min:Math.min(...heights),max:Math.max(...heights),count,cell:Math.round(dx),slope:count>=4?sl/count:null,aspect:count>=4&&Math.atan(Math.hypot(gx,gy)/count)/rad>=2?['Sever','Severoistok','Istok','Jugoistok','Jug','Jugozapad','Zapad','Severozapad'][Math.round(aspect/45)%8]:null}
 }
