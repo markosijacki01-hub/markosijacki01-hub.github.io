@@ -4,7 +4,7 @@
 @media(max-width:1000px){.nav-shell{gap:14px}.nav-shell nav{gap:13px}.brand-name small{display:none}.hero-grid{gap:30px}.wrap,.nav-shell{padding-left:28px;padding-right:28px}.hero{padding:64px 0}.portrait img{width:215%;left:-60%;top:-110%;transform:translateY(27%)}}
 @media(max-width:790px){.menu{display:block}.nav-shell nav{display:none;position:absolute;left:0;right:0;top:100%;background:#0d202b;border-bottom:1px solid var(--line);padding:16px 24px;flex-direction:column;align-items:stretch;gap:0}.nav-shell nav.open{display:flex}.nav-shell nav a{padding:10px}.hero-grid,.project-intro,.atlas-body,.research-detail,.about-grid,.experience,.contact-grid{grid-template-columns:1fr}.hero-grid{gap:34px}.hero-visual{max-width:580px}.hero{padding:52px 0}.wrap,.nav-shell{padding-left:20px;padding-right:20px}h1{font-size:clamp(3.4rem,10vw,5.2rem)}.section{padding:54px 0}.stat-grid{grid-template-columns:repeat(2,1fr)}.stat{padding:18px 12px}.stat+.stat{padding-left:15px}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.atlas-body{gap:10px;padding:14px}.atlas-info{padding:10px}.atlas-head,.atlas-tabs{padding:15px}.atlas-head{align-items:start;flex-direction:column}.skills-grid{grid-template-columns:repeat(2,1fr)}.portrait{max-width:420px;height:420px}.portrait img{width:200%;left:-50%;top:-123%;transform:translateY(25%)}.contact-actions{margin-top:8px}.contact-grid{gap:18px}}
 @media(max-width:480px){.brand-name{font-size:14px}.brand-icon{width:37px;height:37px;font-size:18px}.nav-shell{padding:12px 16px}.lang button{padding:5px 8px}.hero h1{font-size:3.6rem}.hero .lede{font-size:16px}.actions .btn{width:100%}.skills-grid{grid-template-columns:1fr}.project-copy,.detail-card{padding:20px}.portrait{height:330px}.portrait img{width:210%;left:-55%;top:-115%;transform:translateY(24%)}.figure-caption{flex-wrap:wrap}.field-photo{min-height:220px}}
-@media(prefers-reduced-motion:reduce){*,*:before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+html[data-motion="off"] *,html[data-motion="off"] *:before{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 /* Crop the original photo in the browser, without retouching the person. */
 .portrait img{width:100%;height:100%;left:0;top:0;max-width:100%;object-fit:cover;object-position:50% 50%;transform:scale(2.15);transform-origin:50% 47%}
 
@@ -75,7 +75,7 @@ nav{gap:20px}.nav-shell nav a{position:relative}.nav-shell nav a::after{content:
 @media(max-width:900px){.nav-shell nav{display:none;position:absolute;left:0;right:0;top:100%;background:#0d202b;border-bottom:1px solid var(--line);padding:16px 24px;flex-direction:column;align-items:stretch;gap:0}.nav-shell nav.open{display:flex}.nav-shell nav a{padding:10px}.menu{display:block}.hero{min-height:auto}}
 @media(max-width:790px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero h1{font-size:clamp(3.9rem,12vw,6rem)}.hero .lede{font-size:16px}.hero-visual{width:100%;max-width:none}.hero{padding:53px 0}.globe-stage{max-width:100%}#portfolio-globe{height:340px}.project-tiles{grid-template-columns:1fr}.project-tile-image{height:230px}.project-tile-copy>span{white-space:normal;text-align:center}.lab-workspace{grid-template-columns:1fr}.lab-side{border-left:0;border-top:1px solid var(--line);padding:17px}.lab-demo-heading{padding:17px}.lab-demo-heading h3{font-size:20px}.lab-demo-heading p{font-size:13px}.cloud-count strong{font-size:23px}#point-cloud{height:355px}.perspective-viewport{min-height:355px}.perspective-card{width:87%}.perspective-card img{max-height:275px}}
 @media(max-width:480px){.hero h1{font-size:3.8rem}.globe-top,.globe-bottom{padding:12px;flex-wrap:wrap}.geo-coordinate{font-size:12px}#portfolio-globe{height:285px}.globe-bottom{gap:12px}.project-tile-copy{padding:16px;flex-wrap:wrap}.project-tile-copy h3{font-size:22px}.lab-demo-heading{flex-direction:column;align-items:flex-start}.cloud-count{text-align:left}.lab-canvas-panel #point-cloud{height:300px}.canvas-hint{font-size:12px}.stats-in-project{padding:0 13px}.stats-in-project .stat:nth-child(3){padding-left:0}}
-@media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}}
+html[data-motion="off"] .reveal-on-scroll{opacity:1;transform:none;transition:none}
 
 /* Black + red cartographic identity, with a continuously digitized contour field. */
 :root{--bg:#0b0b0e;--panel:#151418;--panel2:#211b21;--line:#3b3039;--accent:#ff697b;--text:#faf4f6;--muted:#c2b8c1;--subtle:#9f929d;color-scheme:dark}
@@ -213,10 +213,10 @@ body{background:var(--bg)}.header{background:#0c0b0eeb;border-color:#3a2c35}.bra
 .btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 .btn:active,.fg-tabs button:active{transform:scale(.97)}
 @media(max-width:760px){.recent-details,.fg-metrics,.fg-input-grid{grid-template-columns:1fr}.fg-input-grid .study-cover img{height:280px}.fg-tabs button{flex:1 1 100%;text-align:left}.recent-nav{margin-bottom:28px}.fg-class{gap:7px}}
-@media(prefers-reduced-motion:reduce){.fg-enter,.section-enter,#map-dialog[open]{animation:none!important}.btn,.fg-tabs button,.map-image-btn img,.project-tile-image img{transition:none!important}}
+html[data-motion="off"] .fg-enter,html[data-motion="off"] .section-enter,html[data-motion="off"] #map-dialog[open]{animation:none!important}html[data-motion="off"] .btn,html[data-motion="off"] .fg-tabs button,html[data-motion="off"] .map-image-btn img,html[data-motion="off"] .project-tile-image img{transition:none!important}
 /* Layer and project transitions across the existing portfolio. */
 #atlas-body > *,#za-layer > *,#banat-layer > *{animation:portfolioAppear .36s ease-out both}
-@media(prefers-reduced-motion:reduce){#atlas-body > *,#za-layer > *,#banat-layer > *{animation:none!important}html{scroll-behavior:auto}}
+html[data-motion="off"] #atlas-body > *,html[data-motion="off"] #za-layer > *,html[data-motion="off"] #banat-layer > *{animation:none!important}html[data-motion="off"]{scroll-behavior:auto}
 
 /* Redesign: a personal introduction followed by three focused project collections. */
 :root{--bg:#0b0b0c;--panel:#151516;--panel2:#1e1e20;--line:#353234;--accent:#ff574e;--text:#f7f6f4;--muted:#bdb9b8}
@@ -274,7 +274,7 @@ body{background:var(--bg)}.header{background:#0c0b0eeb;border-color:#3a2c35}.bra
 .about-text-only .about-copy{max-width:875px}
 @media(max-width:980px){.hero-grid{gap:30px}.hero-copy .hero-wordmark{font-size:clamp(2.8rem,6vw,4.65rem)}.collection-image{height:150px}.collection-copy{padding:15px}.collection-panel .study-cover{grid-template-columns:minmax(0,2.6fr) minmax(180px,1fr)}.collection-panel .study-cover figcaption{padding:16px}}
 @media(max-width:700px){.hero{padding:32px 0 44px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero-portrait-wrap{max-width:310px}.hero-portrait{aspect-ratio:1/1}.hero-copy{text-align:left}.hero-copy .hero-wordmark{font-size:clamp(2.7rem,11.8vw,4.5rem)}.selector-heading{display:block}.selector-heading p{margin-top:11px}.collection-grid{grid-template-columns:1fr}.collection-image{height:190px}.work-selector{padding:35px 0}.collection-panel .study-cover{display:flex;flex-direction:column}.collection-panel .study-cover figcaption{border-left:0;border-top:1px solid var(--line);padding:15px}.collection-panel .study-cover .map-image-btn img{max-height:none}.collection-panel .section{padding-top:42px}.collection-panel .fg-input-grid .study-cover img{height:230px}}
-@media(prefers-reduced-motion:reduce){.hero-portrait-wrap,.hero-copy,.collection-card,.collection-image img,.hero #contour-field{animation:none!important;transition:none!important;transform:none!important}}
+html[data-motion="off"] .hero-portrait-wrap,html[data-motion="off"] .hero-copy,html[data-motion="off"] .collection-card,html[data-motion="off"] .collection-image img,html[data-motion="off"] .hero #contour-field{animation:none!important;transition:none!important;transform:none!important}
 /* Tighter first screen and image-led previews. */
 @media(min-width:701px){.hero{padding:45px 0 54px}.hero-portrait-wrap{max-width:390px}.work-selector{padding-top:36px}}
 .collection-card[data-category="studies"] .collection-image img{object-fit:cover;object-position:50% 51%;transform:scale(1.18)}
@@ -342,7 +342,7 @@ body{background:var(--bg)}.header{background:#0c0b0eeb;border-color:#3a2c35}.bra
 .matching-controls label{font-size:13px;color:var(--muted)}.matching-controls select{border:1px solid #4b4647;border-radius:5px;background:#242123;color:var(--text);padding:10px;font:inherit;font-size:14px}
 .workflow-demo .source{margin-top:13px;font-size:12px}
 @media(max-width:700px){.brand-icon{width:40px;height:40px}.brand-name{font-size:15px}.brand-name small{font-size:9px}.workflow-demo-head{flex-direction:column;gap:8px}.feature-demo,.matching-grid{grid-template-columns:1fr}.feature-map{height:220px}.matching-controls{align-items:stretch;flex-direction:column}.collection-card[data-category="studies"] .collection-image img{transform:scale(1.5) translateY(-6%)}}
-@media(prefers-reduced-motion:reduce){.brand:hover .brand-icon{transform:none}.collection-card[data-category="studies"] .collection-image img{transition:none}}
+html[data-motion="off"] .brand:hover .brand-icon{transform:none}html[data-motion="off"] .collection-card[data-category="studies"] .collection-image img{transition:none}
 
 
 /* Draft: global geographic atmosphere and refined card interaction. The maps and content are unchanged. */
@@ -405,4 +405,5 @@ footer{background:#0b090b7a;color:var(--muted);border-top-color:var(--line)}
 .atlas-head,.atlas-tabs,.timeline,.job:before,.credential-feature{border-color:#60353e}
 .job:before{box-shadow:0 0 0 5px #592831}
 @media(max-width:790px){.terrain-wireframe{width:100%;right:-38%;opacity:.36;mask-image:linear-gradient(90deg,transparent,#000 45%)}.nav-shell nav{background:#170e13}}
-@media(prefers-reduced-motion:reduce){.collection-card,.project-tile,.collection-open span,.fg-tabs button,.atlas-tabs button,.btn,.section-enter,.fg-enter{animation:none!important;transition:none!important;transform:none!important}}
+html[data-motion="off"] .collection-card,html[data-motion="off"] .project-tile,html[data-motion="off"] .collection-open span,html[data-motion="off"] .fg-tabs button,html[data-motion="off"] .atlas-tabs button,html[data-motion="off"] .btn,html[data-motion="off"] .section-enter,html[data-motion="off"] .fg-enter{animation:none!important;transition:none!important;transform:none!important}
+

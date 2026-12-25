@@ -106,29 +106,31 @@ function renderEnergy(){
 }
 
 let selectedCategory=null;
-const categoryAnchors={master:["slano"],recent:["recent-projects","geneva-lidar","aletsch-glacier","fruska-gora","novi-becej"],studies:["archive-projects","zaovine","energy","planning"]};
+const categoryAnchors={geoplac:["geoplac"],master:["slano"],recent:["recent-projects","geneva-lidar","aletsch-glacier","fruska-gora","novi-becej"],studies:["archive-projects","zaovine","energy","planning"]};
 function renderProjectSelector(){
  const en=lang==="en";
  const categories=[
  ["master","terrain.jpeg",en?"Master’s thesis":"Master rad",en?"Slano Kopovo — dark-sky suitability and conservation":"Slano Kopovo — pogodnost za astronomski turizam i zaštita prirode",en?"1 research project":"1 istraživački rad"],
  ["recent","geneva-lidar-final.webp",en?"Recent projects":"Noviji projekti",en?"Urban LiDAR, glacier retreat, landslides and floods · Python & GIS":"Urbani LiDAR, povlačenje glečera, klizišta i poplave · Python i GIS",en?"4 projects":"4 projekta"],
- ["studies","zaovine__terrain-3d.jpeg",en?"University projects":"Projekti tokom studija",en?"Environmental analysis, regional development and spatial planning":"Analiza životne sredine, regionalni razvoj i prostorno planiranje",en?"3 projects":"3 projekta"]
+ ["studies","zaovine__terrain-3d.jpeg",en?"University projects":"Projekti tokom studija",en?"Environmental analysis, regional development and spatial planning":"Analiza životne sredine, regionalni razvoj i prostorno planiranje",en?"3 projects":"3 projekta"],
+ ["geoplac","",en?"GeoPlac app":"GeoPlac aplikacija",en?"Draw a plot and check distances to waterways, forests and roads in Serbia.":"Označi plac i proveri udaljenost do vodotoka, šume i puta u Srbiji.",en?"Web GIS prototype":"Web GIS prototip"]
  ];
  return `<section class="section work-selector" id="projects"><div class="wrap"><div class="selector-heading"><div><div class="eyebrow">${en?"PORTFOLIO":"PORTFOLIO"}</div><h2>${en?"My work":"Moji radovi"}</h2></div><p>${en?"Choose a collection to explore the maps, methods and results.":"Izaberi kategoriju i istraži karte, metodologiju i rezultate."}</p></div>
- <div class="collection-grid">${categories.map(([key,img,title,desc,count])=>`<button type="button" class="collection-card" data-category="${key}" aria-expanded="${selectedCategory===key}" aria-controls="collection-${key}"><div class="collection-image"><img src="${A+img}" alt="" loading="lazy"></div><div class="collection-copy"><span class="collection-count">${count}</span><h3>${title}</h3><p>${desc}</p><span class="collection-open">${en?"Explore collection":"Pogledaj radove"} <span aria-hidden="true">＋</span></span></div></button>`).join("")}</div></div></section>`;
+ <div class="collection-grid">${categories.map(([key,img,title,desc,count])=>`<button type="button" class="collection-card" data-category="${key}" aria-expanded="${selectedCategory===key}" aria-controls="collection-${key}"><div class="collection-image">${key==="geoplac"?placPreview():'<img src="'+A+img+'" alt="" loading="lazy">'}</div><div class="collection-copy"><span class="collection-count">${count}</span><h3>${title}</h3><p>${desc}</p><span class="collection-open">${key==="geoplac"?(en?"About the app":"O aplikaciji"):(en?"Explore collection":"Pogledaj radove")} <span aria-hidden="true">＋</span></span></div></button>`).join("")}</div></div></section>`;
 }
 function setCategory(key,scroll=false){
  selectedCategory=key;
  document.querySelectorAll("[data-category]").forEach(b=>{b.setAttribute("aria-expanded",String(b.dataset.category===key));b.querySelector(".collection-open span").textContent=b.dataset.category===key?"−":"＋"});
  document.querySelectorAll("[data-collection]").forEach(p=>{p.hidden=p.dataset.collection!==key;});
- if(key){const p=document.getElementById("collection-"+key);p.classList.remove("section-enter");void p.offsetWidth;p.classList.add("section-enter");if(scroll){const calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;setTimeout(()=>{if(selectedCategory===key)p.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});},calm?0:140);}}
+ if(key){const p=document.getElementById("collection-"+key);p.classList.remove("section-enter");void p.offsetWidth;p.classList.add("section-enter");if(scroll){const calm=(window.portfolioReduceMotion?.() ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches);setTimeout(()=>{if(selectedCategory===key)p.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});},calm?0:140);}}
 }
 function categoryFromHash(){const id=location.hash.slice(1);return Object.keys(categoryAnchors).find(k=>categoryAnchors[k].includes(id))||null;}
 function bindCollections(){
+ drawPlac();
  document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>setCategory(selectedCategory===b.dataset.category?null:b.dataset.category,true)));
  const direct=categoryFromHash();setCategory(direct||selectedCategory);
  const hero=document.getElementById("top");
- if(hero&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--contour-x",((e.clientX-r.left)/r.width-.5)*15+"px");hero.style.setProperty("--contour-y",((e.clientY-r.top)/r.height-.5)*10+"px")});hero.addEventListener("pointerleave",()=>{hero.style.setProperty("--contour-x","0px");hero.style.setProperty("--contour-y","0px")});}
+ if(hero&&!(window.portfolioReduceMotion?.() ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches)){hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--contour-x",((e.clientX-r.left)/r.width-.5)*15+"px");hero.style.setProperty("--contour-y",((e.clientY-r.top)/r.height-.5)*10+"px")});hero.addEventListener("pointerleave",()=>{hero.style.setProperty("--contour-x","0px");hero.style.setProperty("--contour-y","0px")});}
 }
 window.addEventListener("hashchange",()=>{const k=categoryFromHash();if(k&&k!==selectedCategory){setCategory(k);requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());}});
 function renderFloodProject(){
@@ -171,6 +173,7 @@ function render(){
  <div class="detail-card"><h3>${t.flowTitle}</h3><div class="workflow">${t.flow.map(([h,p])=>'<div class="flow-item"><div><h4>'+h+'</h4><p>'+p+'</p></div></div>').join("")}</div></div></div><p class="note">${t.caveat}</p>
  </div></section>
  </div>
+ <div class="collection-panel" id="collection-geoplac" data-collection="geoplac" hidden>${placDetails(lang==="en")}</div>
  <div class="collection-panel" id="collection-recent" data-collection="recent" hidden>${renderRecentProjects()}</div>
  <div class="collection-panel" id="collection-studies" data-collection="studies" hidden>${renderProjectCards()}
  ${renderZaovine()}
@@ -220,5 +223,6 @@ $("map-dialog").addEventListener("click",e=>{if(e.target===$("map-dialog"))$("ma
 $("menu-toggle").addEventListener("click",()=>{const isOpen=$("nav").classList.toggle("open");$("menu-toggle").setAttribute("aria-expanded",isOpen)});
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("portfolio-lang",lang)}catch(e){}render()}));
 render();
+
 
 

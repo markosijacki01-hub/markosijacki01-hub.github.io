@@ -99,3 +99,4 @@ function technicalEnergyMaps(){
  const b=banatText[lang];
  return '<div class="research-findings"><h3>'+b.technical+'</h3><div class="research-findings-grid energy-technical-grid">'+[["solar-technical.png",b.solarOriginal,b.solarLegend],["wind-technical.png",b.windOriginal,b.windLegend]].map(([file,title,legend])=>'<article class="detail-card technical-map">'+studyCover("banat__"+file,title,b.energyCommon)+legendGuide(legend)+'</article>').join("")+'</div></div>';
 }
+

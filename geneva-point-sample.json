@@ -1,0 +1,75 @@
+{
+  "total": 18712468,
+  "sample": 172449,
+  "origin": [
+    2499000.0,
+    1115000.0,
+    367.0
+  ],
+  "min": [
+    2499000.0,
+    1115000.0,
+    367.54
+  ],
+  "max": [
+    2499999.99,
+    1115999.99,
+    462.01
+  ],
+  "las_version": "1.4",
+  "point_format": 6,
+  "classes": [
+    {
+      "code": 1,
+      "count": 880035,
+      "sample": 7927
+    },
+    {
+      "code": 2,
+      "count": 8457271,
+      "sample": 75838
+    },
+    {
+      "code": 3,
+      "count": 2757572,
+      "sample": 25040
+    },
+    {
+      "code": 6,
+      "count": 5420492,
+      "sample": 48839
+    },
+    {
+      "code": 9,
+      "count": 3313,
+      "sample": 1500
+    },
+    {
+      "code": 14,
+      "count": 230,
+      "sample": 230
+    },
+    {
+      "code": 15,
+      "count": 173,
+      "sample": 173
+    },
+    {
+      "code": 17,
+      "count": 17977,
+      "sample": 2000
+    },
+    {
+      "code": 26,
+      "count": 1175209,
+      "sample": 10706
+    },
+    {
+      "code": 27,
+      "count": 196,
+      "sample": 196
+    }
+  ],
+  "method": "Deterministic randomized sample; rare classes retained or capped separately for visibility. Not a proportional class distribution.",
+  "source": "swisstopo swissSURFACE3D, 2025, tile 2499-1115, EPSG:2056"
+}

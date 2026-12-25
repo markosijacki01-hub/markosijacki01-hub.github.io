@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const DEG=Math.PI/180;
-  const reduce=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce=()=>window.portfolioReduceMotion?.() ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const safeCtx=c=>c&&c.getContext?c.getContext("2d"):null;
   function sizeCanvas(c,ctx){
@@ -176,5 +176,7 @@
 
   let cleanups=[];
   window.initPortfolioVisuals=()=>{cleanups.forEach(f=>f());cleanups=[initContours(),initGlobe(),initCloud(),initReveals()]};
+  addEventListener("portfolio-motion-change",()=>{cleanups[0]?.();cleanups[3]?.();cleanups[0]=initContours();cleanups[3]=initReveals();});
 })();
+
 

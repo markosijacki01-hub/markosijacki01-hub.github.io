@@ -4,25 +4,31 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Marko Šijački — Geospatial Analyst. GIS, LiDAR, spatial analysis and research portfolio.">
 <title>Marko Šijački — Geospatial Analyst</title>
-<link rel="stylesheet" href="./styles.css?v=5e6ae7e">
+<link rel="stylesheet" href="./styles.css?v=motion-control-3">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<script src="./motion.js?v=1" defer></script>
 <script src="./world-geo.js" defer></script>
-<script src="./visuals.js?v=motion-2" defer></script>
+<script src="./visuals.js?v=motion-control-3" defer></script>
 <script src="./research.js" defer></script>
-<script src="./recent.js" defer></script>
-<script src="./app.js?v=5e6ae7e" defer></script>
-<script src="./terrain-ui.js?v=motion-2" defer></script>
+<script src="./recent.js?v=point-cloud-2" defer></script>
+<script src="./geoplac-decode.js" defer></script>
+<script src="./geoplac-card.js" defer></script>
+<script src="./app.js?v=gp1" defer></script>
+<script src="./terrain-ui.js?v=motion-control-3" defer></script>
+<link rel="stylesheet" href="./portfolio-explore.css?v=gp1">
+<script src="./portfolio-explore.js?v=2" defer></script>
 </head>
 <body>
 <canvas id="contour-field" aria-hidden="true"></canvas>
 <header class="header"><div class="nav-shell">
 <a class="brand" href="#top" aria-label="Marko Šijački home"><span class="brand-icon"><img src="./favicon.svg" alt="" width="48" height="48"></span><span class="brand-name">Marko <b>Šijački</b><small>GEOSPATIAL ANALYST</small></span></a>
 <nav id="nav" aria-label="Main navigation"></nav>
-<div class="nav-right"><div class="lang" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="sr" aria-pressed="false">SR</button></div><button class="menu" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+<div class="nav-right"><button type="button" id="motion-toggle" aria-pressed="true">Motion: on</button><div class="lang" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="sr" aria-pressed="false">SR</button></div><button class="menu" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
 </div></header>
 <main id="main"></main>
 <footer id="footer"></footer>
 <dialog id="map-dialog"><div class="dialog-bar"><strong id="dialog-title"></strong><button id="close-dialog" aria-label="Close">×</button></div><img id="dialog-img" alt=""></dialog>
 </body>
 </html>
+
 
